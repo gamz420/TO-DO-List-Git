@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>TO DO Git</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+
+  <body>
+    <header class="container header">
+      <div>
+        <h1>TO DO Git</h1>
+      </div>
+      <div class="filters" role="tablist" aria-label="Фильтр задач">
+        <button class="chip is-active" data-filter="all" type="button">
+          Все
+        </button>
+        <button class="chip" data-filter="active" type="button">
+          Активные
+        </button>
+        <button class="chip" data-filter="done" type="button">Готовые</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <form id="addForm" class="addForm">
+          <input
+            id="newTitle"
+            class="input"
+            type="text"
+            placeholder="Новая задача…"
+            maxlength="120"
+            required
+          />
+          <button class="btn primary" type="submit">Добавить</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="toolbar">
+          <div class="muted" id="stats"></div>
+          <button class="btn danger ghost" id="clearDone" type="button">
+            Удалить готовые
+          </button>
+        </div>
+
+        <ul id="list" class="list" aria-label="Список задач"></ul>
+      </section>
+    </main>
+
+    <!-- Модалка редактирования -->
+    <div id="modal" class="modal" aria-hidden="true">
+      <div class="modal__overlay" data-close="true"></div>
+      <div
+        class="modal__content"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Редактирование задачи"
+      >
+        <div class="modal__header">
+          <h2>Редактировать</h2>
+          <button
+            class="iconBtn"
+            data-close="true"
+            type="button"
+            aria-label="Закрыть"
+          >
+            ✕
+          </button>
+        </div>
+
+        <form id="editForm" class="editForm">
+          <label class="label">
+            Заголовок
+            <input
+              id="editTitle"
+              class="input"
+              type="text"
+              maxlength="120"
+              required
+            />
+          </label>
+
+          <label class="label">
+            Описание (необязательно)
+            <textarea
+              id="editNote"
+              class="textarea"
+              rows="4"
+              maxlength="2000"
+            ></textarea>
+          </label>
+
+          <div class="modal__actions">
+            <button class="btn" data-close="true" type="button">Отмена</button>
+            <button class="btn primary" type="submit">Сохранить</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- скрытый input для файлов -->
+    <input id="filePicker" type="file" class="srOnly" />
+
+    <script src="./app.js"></script>
+  </body>
+</html>
